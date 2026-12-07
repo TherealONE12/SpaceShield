@@ -1,0 +1,35 @@
+[gd_scene format=3 uid="uid://bgqft485b6p3k"]
+
+[ext_resource type="Texture2D" uid="uid://cbf3bctpj4xgj" path="res://PIC/SKYBOX/skybox-space-dark.png" id="1_q1utd"]
+[ext_resource type="Texture2D" uid="uid://bllvr4i1yakoj" path="res://PIC/Enemy_Crafts/Base/spaceShips_001.png" id="2_3ky57"]
+[ext_resource type="Texture2D" uid="uid://bda2qvpvx23sl" path="res://PIC/Player_Crafts/Base/spaceShips_003.png" id="3_ae7n3"]
+[ext_resource type="Script" uid="uid://8cllbvhj10ki" path="res://TSCN/Level_Base/player.gd" id="4_3ky57"]
+
+[node name="Node2D" type="Node2D" unique_id=1980331629]
+
+[node name="Camera2D" type="Camera2D" parent="." unique_id=229314206]
+
+[node name="Background" type="TextureRect" parent="." unique_id=1133851835]
+offset_left = -1472.0
+offset_top = -492.0
+offset_right = 2624.0
+offset_bottom = 1556.0
+texture = ExtResource("1_q1utd")
+
+[node name="Enemy" type="TextureRect" parent="." unique_id=465416707]
+offset_left = 18.0
+offset_top = -219.0
+offset_right = 58.0
+offset_bottom = -179.0
+rotation = 3.1415927
+texture = ExtResource("2_3ky57")
+expand_mode = 5
+
+[node name="Player" type="TextureRect" parent="." unique_id=704719260]
+offset_left = -20.0
+offset_top = 230.0
+offset_right = 20.0
+offset_bottom = 270.0
+texture = ExtResource("3_ae7n3")
+expand_mode = 5
+script = ExtResource("4_3ky57")
