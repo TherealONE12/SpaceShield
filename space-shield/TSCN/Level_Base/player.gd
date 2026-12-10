@@ -7,15 +7,15 @@ var sound := AudioStreamPlayer.new()
 const bullet = preload("res://bullet.gd")
 var shoot_delay = 1
 
-var timer = Timer.new()
+
 
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	timer.wait_time = shoot_delay
-	timer.autostart = true
-	timer.timeout.connect(shoot)
-	add_child(timer)
+	Global.timer.wait_time = shoot_delay
+	Global.timer.autostart = true
+	Global.timer.timeout.connect(shoot)
+	add_child(Global.timer)
 	sound.stream = preload("res://SFX/Beam_Start.ogg")
 	add_child(sound)
 	
@@ -30,10 +30,7 @@ func _process(delta: float) -> void:
 
 	global_position.x = clamp(get_global_mouse_position().x, min_x, max_x)
 	position.y = 230
-	
-	if get_tree().get_nodes_in_group("enemy").is_empty():
-		timer.stop()
-		
+
 
 
 func shoot():

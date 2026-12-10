@@ -1,38 +1,26 @@
 [gd_scene format=3 uid="uid://bgqft485b6p3k"]
 
+[ext_resource type="Script" uid="uid://cyo75cohmaspc" path="res://TSCN/Level_Base/level_base_maker.gd" id="1_a6pot"]
 [ext_resource type="Texture2D" uid="uid://cbf3bctpj4xgj" path="res://PIC/SKYBOX/skybox-space-dark.png" id="1_q1utd"]
 [ext_resource type="Texture2D" uid="uid://bllvr4i1yakoj" path="res://PIC/Enemy_Crafts/Base/spaceShips_001.png" id="2_3ky57"]
 [ext_resource type="Texture2D" uid="uid://bda2qvpvx23sl" path="res://PIC/Player_Crafts/Base/spaceShips_003.png" id="3_ae7n3"]
 [ext_resource type="Script" uid="uid://8cllbvhj10ki" path="res://TSCN/Level_Base/player.gd" id="4_3ky57"]
 [ext_resource type="Texture2D" uid="uid://brt2h4bgnc11d" path="res://PIC/shoot/laserBlue01.png" id="5_ae7n3"]
 [ext_resource type="Script" uid="uid://bgeucxqpet8uw" path="res://bullet.gd" id="6_vci30"]
+[ext_resource type="Texture2D" uid="uid://jnktqaj3hbsx" path="res://PIC/Enemy_Crafts/Base/spaceShips_002.png" id="8_7orxj"]
+[ext_resource type="Texture2D" uid="uid://bmb3mli34jg6m" path="res://PIC/Enemy_Crafts/Base/spaceShips_004.png" id="9_x701r"]
+[ext_resource type="Texture2D" uid="uid://b3x68py4qvfv8" path="res://PIC/Enemy_Crafts/Base/spaceShips_006.png" id="10_b6o7v"]
+[ext_resource type="Texture2D" uid="uid://dykhpet613ekt" path="res://PIC/Enemy_Crafts/Base/spaceShips_007.png" id="11_e05pr"]
 
 [node name="Node2D" type="Node2D" unique_id=1980331629]
+script = ExtResource("1_a6pot")
 
 [node name="Background" type="TextureRect" parent="." unique_id=1133851835]
-offset_left = -1657.0
-offset_top = -888.0
-offset_right = 2439.0
-offset_bottom = 1160.0
+offset_left = -2071.0
+offset_top = -1564.0
+offset_right = 2025.0
+offset_bottom = 484.0
 texture = ExtResource("1_q1utd")
-
-[node name="Enemy" type="TextureRect" parent="." unique_id=465416707 groups=["enemy"]]
-offset_left = 18.0
-offset_top = -219.0
-offset_right = 58.0
-offset_bottom = -179.0
-rotation = 3.1415927
-texture = ExtResource("2_3ky57")
-expand_mode = 5
-
-[node name="Enemy2" type="TextureRect" parent="." unique_id=1880498731 groups=["enemy"]]
-offset_left = -63.0
-offset_top = -220.0
-offset_right = -23.0
-offset_bottom = -180.0
-rotation = 3.1415927
-texture = ExtResource("2_3ky57")
-expand_mode = 5
 
 [node name="Player" type="TextureRect" parent="." unique_id=704719260]
 offset_left = -20.0
@@ -52,3 +40,48 @@ texture = ExtResource("5_ae7n3")
 script = ExtResource("6_vci30")
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=613022360]
+
+[node name="Enemy1" type="TextureRect" parent="." unique_id=465416707]
+offset_left = -533.0
+offset_top = 396.0
+offset_right = -493.0
+offset_bottom = 436.0
+rotation = 3.1415927
+texture = ExtResource("2_3ky57")
+expand_mode = 5
+
+[node name="Enemy2" type="TextureRect" parent="." unique_id=1175424195]
+offset_left = -469.0
+offset_top = 395.0
+offset_right = -429.0
+offset_bottom = 435.0
+rotation = 3.1415927
+texture = ExtResource("8_7orxj")
+expand_mode = 5
+
+[node name="Enemy3" type="TextureRect" parent="." unique_id=147634769]
+offset_left = -406.0
+offset_top = 415.0
+offset_right = -366.0
+offset_bottom = 477.97873
+rotation = 3.1415927
+texture = ExtResource("9_x701r")
+expand_mode = 5
+
+[node name="Enemy4" type="TextureRect" parent="." unique_id=1102701613]
+offset_left = -343.0
+offset_top = 408.0
+offset_right = -303.0
+offset_bottom = 470.97873
+rotation = 3.1415927
+texture = ExtResource("10_b6o7v")
+expand_mode = 5
+
+[node name="Enemy5" type="TextureRect" parent="." unique_id=1585487184]
+offset_left = -274.0
+offset_top = 396.0
+offset_right = -234.0
+offset_bottom = 436.0
+rotation = 3.1415927
+texture = ExtResource("11_e05pr")
+expand_mode = 5
