@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://xrpmaftuiok"
+path="res://.godot/imported/Midi 12 Emaj.ogg-b83a32f96675888a93f7e9d057cdda97.oggvorbisstr"
+
+[deps]
+
+source_file="res://MUSIK/GAME/Midi 12 Emaj.ogg"
+dest_files=["res://.godot/imported/Midi 12 Emaj.ogg-b83a32f96675888a93f7e9d057cdda97.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

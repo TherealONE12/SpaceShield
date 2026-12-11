@@ -17,13 +17,13 @@ func _process(delta: float) -> void:
 	var myrect = global_transform * get_rect()
 	
 	for enemy in get_tree().get_nodes_in_group("enemy"):
-		if myrect.intersects(enemy.get_global_rect()):
+		if myrect.intersects(enemy.get_global_transform() * Rect2(Vector2.ZERO, enemy.size)): # Akount for the 180 degrees rotation
 			if played == false:
 				sound.play()
 				played = true
 			await get_tree().create_timer(0.2).timeout
-			queue_free()
 			enemy.queue_free()
+			queue_free()
 			return
 	
 	var view = get_canvas_transform().affine_inverse() * get_viewport_rect()

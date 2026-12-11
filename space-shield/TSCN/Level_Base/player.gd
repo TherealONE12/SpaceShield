@@ -28,8 +28,13 @@ func _process(delta: float) -> void:
 	var min_x = view.position.x
 	var max_x = view.end.x - size.x
 
-	global_position.x = clamp(get_global_mouse_position().x, min_x, max_x)
-	position.y = 230
+	if get_tree().get_nodes_in_group("enemy").is_empty() == false and Global.waveCnt >= 0:
+		global_position.x = clamp(get_global_mouse_position().x, min_x, max_x)
+		position.y = 230
+	
+	if Global.PlayerIsHit == true:
+		Global.timer.stop()
+		
 
 
 

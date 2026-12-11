@@ -1,0 +1,19 @@
+[remap]
+
+importer="oggvorbisstr"
+type="AudioStreamOggVorbis"
+uid="uid://djjjb18x678hj"
+path="res://.godot/imported/Midi 14 Cmaj.ogg-d041478b5d035f51f5e7c3d8c290505d.oggvorbisstr"
+
+[deps]
+
+source_file="res://MUSIK/TRAN_GUI_GAME/Midi 14 Cmaj.ogg"
+dest_files=["res://.godot/imported/Midi 14 Cmaj.ogg-d041478b5d035f51f5e7c3d8c290505d.oggvorbisstr"]
+
+[params]
+
+loop=false
+loop_offset=0
+bpm=0
+beat_count=0
+bar_beats=4

@@ -6,11 +6,13 @@
 [ext_resource type="Texture2D" uid="uid://bda2qvpvx23sl" path="res://PIC/Player_Crafts/Base/spaceShips_003.png" id="3_ae7n3"]
 [ext_resource type="Script" uid="uid://8cllbvhj10ki" path="res://TSCN/Level_Base/player.gd" id="4_3ky57"]
 [ext_resource type="Texture2D" uid="uid://brt2h4bgnc11d" path="res://PIC/shoot/laserBlue01.png" id="5_ae7n3"]
-[ext_resource type="Script" uid="uid://bgeucxqpet8uw" path="res://bullet.gd" id="6_vci30"]
 [ext_resource type="Texture2D" uid="uid://jnktqaj3hbsx" path="res://PIC/Enemy_Crafts/Base/spaceShips_002.png" id="8_7orxj"]
+[ext_resource type="Script" uid="uid://b70lfakn3pqpj" path="res://TSCN/Level_Base/enemy_1.gd" id="8_x701r"]
 [ext_resource type="Texture2D" uid="uid://bmb3mli34jg6m" path="res://PIC/Enemy_Crafts/Base/spaceShips_004.png" id="9_x701r"]
 [ext_resource type="Texture2D" uid="uid://b3x68py4qvfv8" path="res://PIC/Enemy_Crafts/Base/spaceShips_006.png" id="10_b6o7v"]
+[ext_resource type="Script" uid="uid://cry1sowlnds28" path="res://TSCN/Level_Base/enemy_2.gd" id="10_e05pr"]
 [ext_resource type="Texture2D" uid="uid://dykhpet613ekt" path="res://PIC/Enemy_Crafts/Base/spaceShips_007.png" id="11_e05pr"]
+[ext_resource type="Texture2D" uid="uid://co0gvdlv0k3mm" path="res://PIC/Enemy_Crafts/Beam/laserRed01.png" id="11_weewj"]
 
 [node name="Node2D" type="Node2D" unique_id=1980331629]
 script = ExtResource("1_a6pot")
@@ -22,7 +24,7 @@ offset_right = 2025.0
 offset_bottom = 484.0
 texture = ExtResource("1_q1utd")
 
-[node name="Player" type="TextureRect" parent="." unique_id=704719260]
+[node name="Player" type="TextureRect" parent="." unique_id=704719260 groups=["player"]]
 offset_left = -20.0
 offset_top = 230.0
 offset_right = 20.0
@@ -34,11 +36,6 @@ bullet_text = ExtResource("5_ae7n3")
 
 [node name="Camera2D" type="Camera2D" parent="." unique_id=229314206]
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=720433290]
-position = Vector2(-40, 413)
-texture = ExtResource("5_ae7n3")
-script = ExtResource("6_vci30")
-
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=613022360]
 
 [node name="Enemy1" type="TextureRect" parent="." unique_id=465416707]
@@ -49,6 +46,7 @@ offset_bottom = 436.0
 rotation = 3.1415927
 texture = ExtResource("2_3ky57")
 expand_mode = 5
+script = ExtResource("8_x701r")
 
 [node name="Enemy2" type="TextureRect" parent="." unique_id=1175424195]
 offset_left = -469.0
@@ -58,6 +56,8 @@ offset_bottom = 435.0
 rotation = 3.1415927
 texture = ExtResource("8_7orxj")
 expand_mode = 5
+script = ExtResource("10_e05pr")
+bullet_text = ExtResource("11_weewj")
 
 [node name="Enemy3" type="TextureRect" parent="." unique_id=147634769]
 offset_left = -406.0

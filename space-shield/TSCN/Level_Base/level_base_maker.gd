@@ -5,10 +5,13 @@ extends Node2D
 @onready var enemy4 = $Enemy4
 @onready var enemy5 = $Enemy5
 
+@onready var player = $"Player"
+@onready var sfx = $"SFX"
+var first = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	pass # Replace with function body.
+	sfx.stream = load("res://MUSIK/WINLOSE/Midi Dmin3.ogg")
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -16,11 +19,21 @@ func _process(delta: float) -> void:
 	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt == 0:
 		Global.timer.stop()
+		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
+		
+		if first:
+			sfx.play()
+			first = false
+		
+		
+		if not view.position.y - 100 > player.position.y:
+			player.position.y -= 8
 	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
-		waveCnt -= 1
-		spawn_n_generate_wave(1,5,5,9)
-		
+		Global.waveCnt -= 1
+		spawn_n_generate_wave(2,5,5,3)
+
+
 
 func spawn_n_generate_wave(rows: int, collums: int, difficulty: int, maxShips: int = 0):
 	var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
