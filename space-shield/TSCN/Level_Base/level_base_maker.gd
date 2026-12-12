@@ -44,10 +44,11 @@ func _process(delta: float) -> void:
 		retryButton.visible = true
 		nextButton.disabled = false
 		nextButton.visible = true
-		
+		mouse.visible = true
+	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
+		spawn_n_generate_wave(clamp(randi() % roundi((Global.Level / 2) + 1), 1, 6),5,Global.Level,Global.Level + randi() % Global.Level + 2)
 		Global.waveCnt -= 1
-		spawn_n_generate_wave(2,5,9,3)
 		first = true
 	
 	if Global.PlayerIsHit:
@@ -57,10 +58,11 @@ func _process(delta: float) -> void:
 		if first:
 			sfx.play()
 			first = false
-	else:
+	elif Global.waveCnt <= 0 == false:
 		retryButton.visible = false
 		nextButton.disabled = false
 		nextButton.visible = false
+		mouse.visible = false
 
 
 
@@ -146,6 +148,8 @@ func spawn_copy(offsetx: int, offsety: int, diff: int):
 		else:
 			shipType = 3
 	elif diff == 9:
+		shipType = 5
+	else:
 		if randi() % 5 == 1:
 			shipType = 5
 		elif randi() % 5 == 1:
@@ -156,8 +160,6 @@ func spawn_copy(offsetx: int, offsety: int, diff: int):
 			shipType = 2
 		else:
 			shipType = 1
-	elif diff == 10:
-		shipType = 5
 
 	var copy
 	if shipType == 1:
@@ -187,7 +189,7 @@ func spawn_copy(offsetx: int, offsety: int, diff: int):
 
 func _on_next_pressed() -> void:
 	Global.PlayerIsHit = false
-	Global.waveCnt = 3
+	Global.waveCnt = 2 + randi() % Global.Level
 	Global.Level += 1
 	get_tree().reload_current_scene()
 
@@ -198,5 +200,5 @@ func _on_home_pressed() -> void:
 
 func _on_retry_pressed() -> void:
 	Global.PlayerIsHit = false
-	Global.waveCnt = 3
+	Global.waveCnt = 2 + randi() % Global.Level
 	get_tree().reload_current_scene()

@@ -21,6 +21,8 @@ func _ready() -> void:
 	add_child(timer)
 	sound.stream = preload("res://SFX/Beam_Start.ogg")
 	add_child(sound)
+	mouse.visible = false
+	ship.visible = true
 	
 
 
@@ -36,9 +38,6 @@ func _process(delta: float) -> void:
 		position.y = 230
 	else:
 		timer.stop()
-	
-	mouse.visible = false
-	ship.visible = true
 	
 	if Global.PlayerIsHit == true:
 		ship.visible = false
