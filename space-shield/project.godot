@@ -31,6 +31,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 
 enemy="CHecks if an enemy got hit i gues"
 players="Well the players but global"
+block="stupid blocker cause mimimimimimimimi"
 
 [input]
 

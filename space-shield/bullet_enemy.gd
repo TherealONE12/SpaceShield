@@ -16,6 +16,11 @@ func _process(delta: float) -> void:
 	
 	var myrect = global_transform * get_rect()
 	
+	for enemy in get_tree().get_nodes_in_group("block"):
+		if myrect.intersects(enemy.get_global_transform() * Rect2(Vector2.ZERO, enemy.size)) and Global.block_active: # Akount for the 180 degrees rotation
+			Global.block_active = false
+			queue_free()
+	
 	for enemy in get_tree().get_nodes_in_group("players"):
 		if myrect.intersects(enemy.get_global_transform() * Rect2(Vector2.ZERO, enemy.size)): # Akount for the 180 degrees rotation
 			if played == false:

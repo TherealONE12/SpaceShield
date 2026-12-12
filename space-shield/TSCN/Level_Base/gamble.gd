@@ -61,10 +61,15 @@ func _process(delta: float) -> void:
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_gamble.png")
 			else:
+				seed = 7
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_speed.png")
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_speed.png")
+			if lol == 0:
+				Global.asset1Type = seed
+			elif lol == 1:
+				Global.asset2Type = seed
 		currentMarker1.text = "1"
 		currentMarker2.text = "1"
 		currentMarker3.text = "1"
@@ -88,7 +93,18 @@ func _process(delta: float) -> void:
 	
 	if done_gambling:
 		done_gambling = false
+		first = true
 		Global.isGambling = false
+		Global.asset1 = currentMarker1.text.to_int()
+		Global.asset2 = currentMarker2.text.to_int()
+		if choose1.button_pressed:
+			Global.asset1Active = true
+		else:
+			Global.asset1Active = false
+		if choose2.button_pressed:
+			Global.asset2Active = true
+		else:
+			Global.asset2Active = false
 		get_tree().paused = false
 
 

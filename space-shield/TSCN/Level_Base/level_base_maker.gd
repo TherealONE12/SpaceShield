@@ -10,6 +10,7 @@ extends Node2D
 @onready var music = $"Music"
 @onready var nextButton = $Next
 @onready var retryButton = $Retry
+@onready var blocker = $Player/ColorRect
 
 var first = true
 
@@ -41,7 +42,6 @@ func _process(delta: float) -> void:
 		retryButton.visible = true
 		nextButton.disabled = false
 		nextButton.visible = true
-
 	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
 		Global.isGambling = true
@@ -49,6 +49,20 @@ func _process(delta: float) -> void:
 		spawn_n_generate_wave(clamp(randi() % roundi((Global.Level / 2) + 1), 1, 6),5,Global.Level,Global.Level + randi() % Global.Level + 2)
 		Global.waveCnt -= 1
 		first = true
+		if Global.asset1Type == 2 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+			Global.block_active = true
+		else:
+			Global.block_active = false
+		if Global.asset2Type == 2 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+			Global.block_active = true
+		else:
+			Global.block_active = false
+		if Global.asset1Type == 6 and Global.asset1Active and randi() % 36 - Global.asset1 == 1:
+			Global.asset2 = 11
+	
+		if Global.asset2Type == 6 and Global.asset2Active and randi() % 36 - Global.asset2 == 1:
+			Global.asset2 = 11
+
 	
 	if Global.PlayerIsHit:
 		retryButton.visible = true
@@ -62,6 +76,11 @@ func _process(delta: float) -> void:
 		retryButton.visible = false
 		nextButton.disabled = false
 		nextButton.visible = false
+	
+	if Global.block_active:
+		blocker.visible = true
+	else:
+		blocker.visible = false
 
 
 

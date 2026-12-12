@@ -2,16 +2,47 @@ extends Sprite2D
 
 @onready var sound = $"../SFX2"
 var played = false
-const SPEED = 600
+var SPEED = 600
+
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sound.stream = preload("res://SFX/Explosion_SFX_08.ogg")
-
+	if Global.asset1Type == 1 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		scale.x = 2.0
+	else:
+		scale.x = 1.0
+	if Global.asset2Type == 1 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		scale.x = 2.0
+	else:
+		scale.x = 1.0
+	
+	if Global.asset1Type == 7 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		SPEED = 1000
+	else:
+		SPEED = 600
+	if Global.asset2Type == 7 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		SPEED = 1000
+	else:
+		SPEED = 600
+	
+	if Global.asset1Type == 3 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		scale.x = 2.0
+		scale.y = 2.0
+	else:
+		scale.x = 1.0
+		scale.y = 1.0
+	if Global.asset2Type == 3 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		scale.x = 2.0
+		scale.y = 2.0
+	else:
+		scale.x = 1.0
+		scale.y = 1.0
 
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	
 	position.y -= SPEED * delta
 	
 	var myrect = global_transform * get_rect()

@@ -13,13 +13,51 @@ var shoot_delay = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	timer.wait_time = shoot_delay
-	timer.autostart = true
-	timer.timeout.connect(shoot)
-	add_child(timer)
-	sound.stream = preload("res://SFX/Beam_Start.ogg")
-	add_child(sound)
-	ship.visible = true
+	var fshot = false
+	if Global.asset1Type == 5 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		fshot = true
+	if Global.asset2Type == 5 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		fshot = true
+	
+	if fshot:
+		timer.wait_time = shoot_delay / 2
+		timer.autostart = true
+		timer.timeout.connect(shoot)
+		add_child(timer)
+		sound.stream = preload("res://SFX/Beam_Start.ogg")
+		add_child(sound)
+		ship.visible = true
+	else:
+		timer.wait_time = shoot_delay
+		timer.autostart = true
+		timer.timeout.connect(shoot)
+		add_child(timer)
+		sound.stream = preload("res://SFX/Beam_Start.ogg")
+		add_child(sound)
+		ship.visible = true
+		
+	var dshot = false
+	if Global.asset1Type == 5 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		dshot = true
+	if Global.asset2Type == 5 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		dshot = true
+	
+	if dshot:
+		timer.wait_time = shoot_delay / 2
+		timer.autostart = true
+		timer.timeout.connect(dshoot)
+		add_child(timer)
+		sound.stream = preload("res://SFX/Beam_Start.ogg")
+		add_child(sound)
+		ship.visible = true
+	else:
+		timer.wait_time = shoot_delay
+		timer.autostart = true
+		timer.timeout.connect(shoot)
+		add_child(timer)
+		sound.stream = preload("res://SFX/Beam_Start.ogg")
+		add_child(sound)
+		ship.visible = true
 	
 
 
@@ -47,6 +85,20 @@ func shoot():
 	sound.play()
 	await get_tree().create_timer(0.2).timeout
 	var Bullet = bullet.new()
+	Bullet.texture = bullet_text
+	get_parent().add_child(Bullet)
+	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
+
+func dshoot():
+	sound.play()
+	await get_tree().create_timer(0.2).timeout
+	var Bullet = bullet.new()
+	Bullet.texture = bullet_text
+	get_parent().add_child(Bullet)
+	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
+	sound.play()
+	await get_tree().create_timer(0.2).timeout
+	var Bullet2 = bullet.new()
 	Bullet.texture = bullet_text
 	get_parent().add_child(Bullet)
 	Bullet.global_position = global_position + Vector2(size.x / 2, 0)

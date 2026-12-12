@@ -50,6 +50,15 @@ expand_mode = 5
 script = ExtResource("4_3ky57")
 bullet_text = ExtResource("5_ae7n3")
 
+[node name="ColorRect" type="ColorRect" parent="Player" unique_id=1546800923 groups=["block"]]
+layout_mode = 0
+offset_left = -24.0
+offset_top = -41.0
+offset_right = 16.0
+offset_bottom = -1.0
+scale = Vector2(2.381916, 0.47292295)
+color = Color(0, 0, 1, 1)
+
 [node name="Camera2D" type="Camera2D" parent="." unique_id=229314206]
 
 [node name="SFX" type="AudioStreamPlayer2D" parent="." unique_id=613022360]
