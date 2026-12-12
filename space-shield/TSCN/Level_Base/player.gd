@@ -15,7 +15,6 @@ var shoot_delay = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	
 	timer.wait_time = shoot_delay
 	timer.autostart = true
 	timer.timeout.connect(shoot)

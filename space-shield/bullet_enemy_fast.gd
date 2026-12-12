@@ -2,7 +2,7 @@ extends Sprite2D
 
 var sound := AudioStreamPlayer.new()
 var played = false
-const SPEED = 750
+const SPEED = 850
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sound.stream = preload("res://SFX/Explosion_SFX_08.ogg")

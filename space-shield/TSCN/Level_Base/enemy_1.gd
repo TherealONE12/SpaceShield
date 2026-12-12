@@ -27,5 +27,7 @@ func _process(delta: float) -> void:
 		elif shakerMover == 125:
 			position.y += 20
 			shakerMover = 0
+			
+	
 		
 	

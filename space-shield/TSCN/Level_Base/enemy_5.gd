@@ -34,12 +34,23 @@ func _process(delta: float) -> void:
 		elif shakerMover == 40:
 			position.y += 20
 			shakerMover = 0
-		
-		if randi() % 500 == 1:
+			if is_in_group("enemy") and enemy_ship.global_position.y - player_ship.global_position.y < 40:
+				global_position.y -= global_position.y - player_ship.global_position.y + 4
+				
+		var myrect = enemy_ship.get_global_transform() * get_rect()
+		if randi() % 1000 == 1 and is_in_group("enemy"):
 			position.y += 40
+			explosion.global_position = global_position
 			explosion.visible = true
 			explosion.play("default")
 			sound.play()
 			await get_tree().create_timer(0.4).timeout
 			queue_free()
-	
+		elif is_in_group("enemy") and myrect.intersects(player_ship.get_global_transform() * Rect2(Vector2.ZERO, player_ship.size)):
+			explosion.global_position = global_position
+			explosion.visible = true
+			explosion.play("default")
+			sound.play()
+			await get_tree().create_timer(0.4).timeout
+			Global.PlayerIsHit = true
+			queue_free()

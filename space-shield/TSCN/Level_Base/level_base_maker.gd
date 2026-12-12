@@ -9,7 +9,7 @@ extends Node2D
 @onready var sfx = $"SFX"
 @onready var nextButton = $Next
 @onready var retryButton = $Retry
-
+@onready var mouse = $Mouse
 var first = true
 
 # Called when the node enters the scene tree for the first time.
@@ -23,14 +23,20 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt == 0:
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
-		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
-		
+	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt <= 0 and Global.PlayerIsHit == false:
 		if first:
 			sfx.play()
+			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 			first = false
 		
+		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
+		var min_x = view.position.x
+		var max_x = view.end.x - mouse.size.x
+		var min_y = view.position.y
+		var max_y = view.end.y - mouse.size.y
+		
+		mouse.position.x = clamp(get_global_mouse_position().x, min_x, max_x) - 20
+		mouse.position.y = clamp(get_global_mouse_position().y, min_y, max_y)
 		
 		if not view.position.y - 100 > player.position.y:
 			player.position.y -= 8
@@ -183,6 +189,7 @@ func _on_next_pressed() -> void:
 	Global.PlayerIsHit = false
 	Global.waveCnt = 3
 	Global.Level += 1
+	get_tree().reload_current_scene()
 
 
 func _on_home_pressed() -> void:
@@ -192,3 +199,4 @@ func _on_home_pressed() -> void:
 func _on_retry_pressed() -> void:
 	Global.PlayerIsHit = false
 	Global.waveCnt = 3
+	get_tree().reload_current_scene()
