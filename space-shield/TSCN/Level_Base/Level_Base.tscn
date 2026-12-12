@@ -22,9 +22,13 @@
 [ext_resource type="Script" uid="uid://cn2n84ji6lwt3" path="res://TSCN/Level_Base/enemy_5.gd" id="16_50ioy"]
 [ext_resource type="Texture2D" uid="uid://bm08lgn4t6xxf" path="res://PIC/Enemy_Crafts/Beam/spaceMissiles_006.png" id="16_sy5vi"]
 [ext_resource type="Texture2D" uid="uid://br21hknurpdim" path="res://PIC/BTN/home.png" id="18_v6lu6"]
-[ext_resource type="Texture2D" uid="uid://c63uia4ad7f05" path="res://PIC/Mouse/minimap_arrow_a.png" id="19_fg8ne"]
 [ext_resource type="SpriteFrames" uid="uid://dgebas80uvcgb" path="res://PIC/AnimatedSprites/particles.tres" id="19_sy5vi"]
 [ext_resource type="Texture2D" uid="uid://bowessertth0f" path="res://PIC/BTN/button_grey_close.png" id="24_50ioy"]
+[ext_resource type="Script" uid="uid://cpoyvk8plaw6g" path="res://TSCN/Level_Base/gamble.gd" id="26_vnp4u"]
+[ext_resource type="Texture2D" uid="uid://cc2b6oiord6x7" path="res://PIC/BTN/arrowUp.png" id="27_32ays"]
+[ext_resource type="Texture2D" uid="uid://diydto6skvc7h" path="res://PIC/BTN/cross.png" id="28_kj2t3"]
+[ext_resource type="Texture2D" uid="uid://bgyupntft8376" path="res://PIC/BTN/arrowDown.png" id="29_3snh7"]
+[ext_resource type="Texture2D" uid="uid://bxvjidq8vsb8c" path="res://PIC/BTN/checkmark.png" id="30_3snh7"]
 
 [node name="Node2D" type="Node2D" unique_id=1980331629]
 script = ExtResource("1_a6pot")
@@ -155,16 +159,146 @@ offset_right = 66.0
 offset_bottom = 32.0
 text = "Retry"
 
-[node name="Mouse" type="TextureRect" parent="." unique_id=1504051]
-visible = false
-offset_left = -14.0
-offset_top = -21.0
-offset_right = 26.0
-offset_bottom = 19.0
-mouse_filter = 2
-texture = ExtResource("19_fg8ne")
-
 [node name="Music" type="AudioStreamPlayer2D" parent="." unique_id=274439509]
+
+[node name="GAMBLE" type="CanvasLayer" parent="." unique_id=1461193641]
+process_mode = 3
+script = ExtResource("26_vnp4u")
+
+[node name="Control" type="Control" parent="GAMBLE" unique_id=1313814370]
+layout_mode = 3
+anchor_left = -0.49300003
+anchor_top = -0.48700002
+anchor_right = 0.5
+anchor_bottom = 0.5
+offset_left = 1125.936
+offset_top = 636.57605
+offset_right = 1126.0
+offset_bottom = 627.0
+grow_horizontal = 2
+grow_vertical = 2
+mouse_filter = 2
+
+[node name="ColorRect" type="ColorRect" parent="GAMBLE/Control" unique_id=1969672137]
+layout_mode = 0
+offset_left = -629.0
+offset_top = -370.0
+offset_right = 649.0
+offset_bottom = 375.0
+color = Color(0, 0, 0, 0.52156866)
+
+[node name="CenterContainer" type="CenterContainer" parent="GAMBLE/Control" unique_id=2059788769]
+layout_mode = 1
+anchors_preset = -1
+anchor_left = -0.49800003
+anchor_top = -0.50200003
+anchor_right = 0.50200003
+anchor_bottom = 0.5
+offset_left = -14.287964
+offset_top = -13.73999
+offset_right = -14.288025
+offset_bottom = -15.036011
+grow_horizontal = 2
+grow_vertical = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GAMBLE/Control/CenterContainer" unique_id=676958444]
+layout_mode = 2
+
+[node name="Label" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer" unique_id=1484080762]
+layout_mode = 2
+text = "Choose you Upgrade"
+horizontal_alignment = 1
+
+[node name="Label3" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer" unique_id=1280401991]
+layout_mode = 2
+horizontal_alignment = 1
+
+[node name="Label2" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer" unique_id=409544015]
+layout_mode = 2
+text = "And make sure everything is cranked to 11!"
+horizontal_alignment = 1
+
+[node name="HBoxContainer" type="HBoxContainer" parent="GAMBLE/Control/CenterContainer/VBoxContainer" unique_id=917825996]
+layout_mode = 2
+
+[node name="VBoxContainer" type="VBoxContainer" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer" unique_id=685627306]
+layout_mode = 2
+
+[node name="Draw1" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1596769793]
+layout_mode = 2
+
+[node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=401786907]
+layout_mode = 2
+texture_normal = ExtResource("27_32ays")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Down" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=2063459377]
+layout_mode = 2
+texture_normal = ExtResource("29_3snh7")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Current" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1776456190]
+layout_mode = 2
+
+[node name="Choose" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1104113445]
+layout_mode = 2
+toggle_mode = true
+
+[node name="VBoxContainer2" type="VBoxContainer" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer" unique_id=715536624]
+layout_mode = 2
+
+[node name="Draw2" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1931255787]
+layout_mode = 2
+
+[node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1745552275]
+layout_mode = 2
+texture_normal = ExtResource("27_32ays")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Down" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1109987298]
+layout_mode = 2
+texture_normal = ExtResource("29_3snh7")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Current" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=653770842]
+layout_mode = 2
+
+[node name="Choose" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=338641821]
+layout_mode = 2
+toggle_mode = true
+
+[node name="VBoxContainer3" type="VBoxContainer" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer" unique_id=160224679]
+layout_mode = 2
+
+[node name="Draw3" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=388694066]
+layout_mode = 2
+
+[node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=128415243]
+layout_mode = 2
+texture_normal = ExtResource("27_32ays")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Down" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=1044285299]
+layout_mode = 2
+texture_normal = ExtResource("29_3snh7")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Current" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=172538412]
+layout_mode = 2
+
+[node name="Choose" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=43572981]
+layout_mode = 2
+toggle_mode = true
+
+[node name="TextureButton" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer" unique_id=35197097]
+layout_mode = 2
+texture_normal = ExtResource("30_3snh7")
+texture_disabled = ExtResource("28_kj2t3")
+
+[node name="Label" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/TextureButton" unique_id=1873151130]
+layout_mode = 0
+offset_right = 40.0
+offset_bottom = 23.0
 
 [connection signal="pressed" from="Home" to="." method="_on_home_pressed"]
 [connection signal="pressed" from="Next" to="." method="_on_next_pressed"]

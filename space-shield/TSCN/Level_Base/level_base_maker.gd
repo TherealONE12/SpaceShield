@@ -10,7 +10,7 @@ extends Node2D
 @onready var music = $"Music"
 @onready var nextButton = $Next
 @onready var retryButton = $Retry
-@onready var mouse = $Mouse
+
 var first = true
 
 # Called when the node enters the scene tree for the first time.
@@ -34,13 +34,6 @@ func _process(delta: float) -> void:
 			first = false
 		
 		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
-		var min_x = view.position.x
-		var max_x = view.end.x - mouse.size.x
-		var min_y = view.position.y
-		var max_y = view.end.y - mouse.size.y
-		
-		mouse.position.x = clamp(get_global_mouse_position().x, min_x, max_x) - 20
-		mouse.position.y = clamp(get_global_mouse_position().y, min_y, max_y)
 		
 		if not view.position.y - 100 > player.position.y:
 			player.position.y -= 8
@@ -48,9 +41,11 @@ func _process(delta: float) -> void:
 		retryButton.visible = true
 		nextButton.disabled = false
 		nextButton.visible = true
-		mouse.visible = true
+
 	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
+		Global.isGambling = true
+		get_tree().paused = true
 		spawn_n_generate_wave(clamp(randi() % roundi((Global.Level / 2) + 1), 1, 6),5,Global.Level,Global.Level + randi() % Global.Level + 2)
 		Global.waveCnt -= 1
 		first = true
@@ -67,7 +62,6 @@ func _process(delta: float) -> void:
 		retryButton.visible = false
 		nextButton.disabled = false
 		nextButton.visible = false
-		mouse.visible = false
 
 
 

@@ -1,6 +1,4 @@
 extends TextureRect
-
-@onready var mouse = $"../Mouse"
 @onready var ship = $"."
 @export var bullet_text: Texture2D
 var sound := AudioStreamPlayer.new()
@@ -21,7 +19,6 @@ func _ready() -> void:
 	add_child(timer)
 	sound.stream = preload("res://SFX/Beam_Start.ogg")
 	add_child(sound)
-	mouse.visible = false
 	ship.visible = true
 	
 
@@ -41,13 +38,8 @@ func _process(delta: float) -> void:
 	
 	if Global.PlayerIsHit == true:
 		ship.visible = false
-		mouse.visible = true
 		timer.stop()
-		var min_y = view.position.y
-		var max_y = view.end.y - mouse.size.y
-	
-		mouse.position.x = clamp(get_global_mouse_position().x, min_x, max_x) - 20
-		mouse.position.y = clamp(get_global_mouse_position().y, min_y, max_y)
+
 
 
 
@@ -58,11 +50,3 @@ func shoot():
 	Bullet.texture = bullet_text
 	get_parent().add_child(Bullet)
 	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("click"):
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	
-	if event.is_action_pressed("esc"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
