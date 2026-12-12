@@ -22,7 +22,6 @@ Global="*uid://bqw1nb3kmrh5b"
 [display]
 
 window/stretch/mode="viewport"
-window/stretch/scale_mode="integer"
 
 [editor_plugins]
 
@@ -31,6 +30,7 @@ enabled=PackedStringArray("res://addons/godot_super-wakatime/plugin.cfg")
 [global_group]
 
 enemy="CHecks if an enemy got hit i gues"
+players="Well the players but global"
 
 [input]
 

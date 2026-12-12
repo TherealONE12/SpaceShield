@@ -1,6 +1,6 @@
 extends TextureRect
 
-@onready var ship = $"."
+@onready var enemy_ship = $"."
 @export var bullet_text: Texture2D
 var sound := AudioStreamPlayer.new()
 var shakerMover = 0
@@ -17,16 +17,21 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	shakerMover += 1
-	if shakerMover == 50:
-		position.x += 10
-	elif shakerMover == 75:
-		position.x -= 20
-	elif shakerMover == 100:
-		position.x += 10
-	elif shakerMover == 125:
-		shoot()
-		shakerMover = 0
+	if Global.PlayerIsHit:
+		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
+		if not view.position.y - 100 > enemy_ship.position.y:
+			enemy_ship.position.y += 8
+	else:
+		shakerMover += 1
+		if shakerMover == 50:
+			position.x += 10
+		elif shakerMover == 75:
+			position.x -= 20
+		elif shakerMover == 100:
+			position.x += 10
+		elif shakerMover == 125:
+			shoot()
+			shakerMover = 0
 
 
 
@@ -37,11 +42,3 @@ func shoot():
 	BulletEnemy.texture = bullet_text
 	get_parent().add_child(BulletEnemy)
 	BulletEnemy.global_position = global_position + Vector2( - (size.x / 2), 0)
-
-
-func _input(event: InputEvent) -> void:
-	if event.is_action_pressed("click"):
-		Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
-	
-	if event.is_action_pressed("esc"):
-		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE

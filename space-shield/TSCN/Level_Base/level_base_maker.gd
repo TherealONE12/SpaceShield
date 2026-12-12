@@ -7,18 +7,24 @@ extends Node2D
 
 @onready var player = $"Player"
 @onready var sfx = $"SFX"
+@onready var nextButton = $Next
+@onready var retryButton = $Retry
+
 var first = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sfx.stream = load("res://MUSIK/WINLOSE/Midi Dmin3.ogg")
+	retryButton.visible = false
+	nextButton.disabled = false
+	nextButton.visible = false
+	Global.PlayerIsHit = false
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
-	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt == 0:
-		Global.timer.stop()
+		Input.mouse_mode = Input.MOUSE_MODE_VISIBLE
 		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
 		
 		if first:
@@ -28,10 +34,27 @@ func _process(delta: float) -> void:
 		
 		if not view.position.y - 100 > player.position.y:
 			player.position.y -= 8
-	
+		
+		retryButton.visible = true
+		nextButton.disabled = false
+		nextButton.visible = true
+		
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
 		Global.waveCnt -= 1
-		spawn_n_generate_wave(2,5,5,3)
+		spawn_n_generate_wave(2,5,9,3)
+		first = true
+	
+	if Global.PlayerIsHit:
+		retryButton.visible = true
+		nextButton.disabled = true
+		nextButton.visible = true
+		if first:
+			sfx.play()
+			first = false
+	else:
+		retryButton.visible = false
+		nextButton.disabled = false
+		nextButton.visible = false
 
 
 
@@ -151,4 +174,21 @@ func spawn_copy(offsetx: int, offsety: int, diff: int):
 	copy.global_position.x = offsetx
 	copy.global_position.y = offsety
 	
-	
+
+
+
+
+
+func _on_next_pressed() -> void:
+	Global.PlayerIsHit = false
+	Global.waveCnt = 3
+	Global.Level += 1
+
+
+func _on_home_pressed() -> void:
+	get_tree().change_scene_to_file("res://TSCN/Startscreen/Startscreen.tscn")
+
+
+func _on_retry_pressed() -> void:
+	Global.PlayerIsHit = false
+	Global.waveCnt = 3

@@ -1,12 +1,12 @@
 extends Sprite2D
 
-var sound := AudioStreamPlayer.new()
+@onready var sound = $"../SFX2"
 var played = false
 const SPEED = 600
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
 	sound.stream = preload("res://SFX/Explosion_SFX_08.ogg")
-	add_child(sound)
+
 
 
 
@@ -20,10 +20,10 @@ func _process(delta: float) -> void:
 		if myrect.intersects(enemy.get_global_transform() * Rect2(Vector2.ZERO, enemy.size)): # Akount for the 180 degrees rotation
 			if played == false:
 				sound.play()
+				enemy.queue_free()
+				queue_free()
 				played = true
 			await get_tree().create_timer(0.2).timeout
-			enemy.queue_free()
-			queue_free()
 			return
 	
 	var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
