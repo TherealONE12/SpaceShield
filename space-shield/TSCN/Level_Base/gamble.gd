@@ -106,6 +106,7 @@ func _process(delta: float) -> void:
 		else:
 			Global.asset2Active = false
 		get_tree().paused = false
+		visible = false
 
 
 

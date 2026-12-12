@@ -4,13 +4,13 @@ extends Node2D
 @onready var enemy3 = $Enemy3
 @onready var enemy4 = $Enemy4
 @onready var enemy5 = $Enemy5
-
 @onready var player = $"Player"
 @onready var sfx = $"SFX"
 @onready var music = $"Music"
 @onready var nextButton = $Next
 @onready var retryButton = $Retry
 @onready var blocker = $Player/ColorRect
+@onready var gamble = $GAMBLE
 
 var first = true
 
@@ -31,7 +31,7 @@ func _process(delta: float) -> void:
 		if first:
 			music.stop()
 			sfx.play()
-			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
+			Input.mouse_mode = Input.MOUSE_MODE_CONFINED
 			first = false
 		
 		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
@@ -45,23 +45,24 @@ func _process(delta: float) -> void:
 	
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt != 0:
 		Global.isGambling = true
+		gamble.visible = true
 		get_tree().paused = true
 		spawn_n_generate_wave(clamp(randi() % roundi((Global.Level / 2) + 1), 1, 6),5,Global.Level,Global.Level + randi() % Global.Level + 2)
 		Global.waveCnt -= 1
 		first = true
-		if Global.asset1Type == 2 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
+		if Global.asset1Type == 2 and Global.asset1Active and randi() % 12 < Global.asset1:
 			Global.block_active = true
 		else:
 			Global.block_active = false
-		if Global.asset2Type == 2 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
+		if Global.asset2Type == 2 and Global.asset2Active and randi() % 12 < Global.asset2:
 			Global.block_active = true
 		else:
 			Global.block_active = false
-		if Global.asset1Type == 6 and Global.asset1Active and randi() % 36 - Global.asset1 == 1:
+		if Global.asset1Type == 6 and Global.asset1Active and randi() % 36 < Global.asset1:
 			Global.asset2 = 11
 	
-		if Global.asset2Type == 6 and Global.asset2Active and randi() % 36 - Global.asset2 == 1:
-			Global.asset2 = 11
+		if Global.asset2Type == 6 and Global.asset2Active and randi() % 36 < Global.asset2:
+			Global.asset1 = 11
 
 	
 	if Global.PlayerIsHit:

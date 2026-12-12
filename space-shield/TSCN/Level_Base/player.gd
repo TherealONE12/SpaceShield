@@ -13,52 +13,13 @@ var shoot_delay = 1
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	var fshot = false
-	if Global.asset1Type == 5 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
-		fshot = true
-	if Global.asset2Type == 5 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
-		fshot = true
-	
-	if fshot:
-		timer.wait_time = shoot_delay / 2
-		timer.autostart = true
-		timer.timeout.connect(shoot)
-		add_child(timer)
-		sound.stream = preload("res://SFX/Beam_Start.ogg")
-		add_child(sound)
-		ship.visible = true
-	else:
-		timer.wait_time = shoot_delay
-		timer.autostart = true
-		timer.timeout.connect(shoot)
-		add_child(timer)
-		sound.stream = preload("res://SFX/Beam_Start.ogg")
-		add_child(sound)
-		ship.visible = true
-		
-	var dshot = false
-	if Global.asset1Type == 5 and Global.asset1Active and randi() % 12 - Global.asset1 == 1:
-		dshot = true
-	if Global.asset2Type == 5 and Global.asset2Active and randi() % 12 - Global.asset2 == 1:
-		dshot = true
-	
-	if dshot:
-		timer.wait_time = shoot_delay / 2
-		timer.autostart = true
-		timer.timeout.connect(dshoot)
-		add_child(timer)
-		sound.stream = preload("res://SFX/Beam_Start.ogg")
-		add_child(sound)
-		ship.visible = true
-	else:
-		timer.wait_time = shoot_delay
-		timer.autostart = true
-		timer.timeout.connect(shoot)
-		add_child(timer)
-		sound.stream = preload("res://SFX/Beam_Start.ogg")
-		add_child(sound)
-		ship.visible = true
-	
+	timer.wait_time = shoot_delay
+	timer.autostart = true
+	timer.timeout.connect(shoot)
+	add_child(timer)
+	sound.stream = preload("res://SFX/Beam_Start.ogg")
+	add_child(sound)
+	ship.visible = true
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
@@ -82,23 +43,25 @@ func _process(delta: float) -> void:
 
 
 func shoot():
+	var doble = false
+	if Global.asset1Type == 4 and Global.asset1Active and randi() % 12 < Global.asset1:
+		doble = true
+		
+	if Global.asset1Type == 5 and Global.asset1Active and randi() % 12 < Global.asset1:
+		timer.wait_time = shoot_delay / 2
+	else:
+		timer.wait_time = shoot_delay
 	sound.play()
 	await get_tree().create_timer(0.2).timeout
 	var Bullet = bullet.new()
 	Bullet.texture = bullet_text
 	get_parent().add_child(Bullet)
 	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
-
-func dshoot():
-	sound.play()
-	await get_tree().create_timer(0.2).timeout
-	var Bullet = bullet.new()
-	Bullet.texture = bullet_text
-	get_parent().add_child(Bullet)
-	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
-	sound.play()
-	await get_tree().create_timer(0.2).timeout
-	var Bullet2 = bullet.new()
-	Bullet.texture = bullet_text
-	get_parent().add_child(Bullet)
-	Bullet.global_position = global_position + Vector2(size.x / 2, 0)
+	
+	if doble:
+		sound.play()
+		await get_tree().create_timer(0.2).timeout
+		var Bulletv2 = bullet.new()
+		Bulletv2.texture = bullet_text
+		get_parent().add_child(Bulletv2)
+		Bulletv2.global_position = global_position + Vector2(size.x / 2, 0)
