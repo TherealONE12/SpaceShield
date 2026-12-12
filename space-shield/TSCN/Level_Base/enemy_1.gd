@@ -12,8 +12,8 @@ func _ready() -> void:
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
+	var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
 	if Global.PlayerIsHit:
-		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
 		if not view.position.y - 100 > enemy_ship.position.y:
 			enemy_ship.position.y += 8
 	else:
@@ -27,7 +27,9 @@ func _process(delta: float) -> void:
 		elif shakerMover == 125:
 			position.y += 20
 			shakerMover = 0
-			
+		
+		if enemy_ship.global_position.y >= view.end.y and is_in_group("enemy"):
+			Global.PlayerIsHit = true
 	
 		
 	

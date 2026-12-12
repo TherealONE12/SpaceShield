@@ -7,6 +7,7 @@ extends Node2D
 
 @onready var player = $"Player"
 @onready var sfx = $"SFX"
+@onready var music = $"Music"
 @onready var nextButton = $Next
 @onready var retryButton = $Retry
 @onready var mouse = $Mouse
@@ -14,17 +15,20 @@ var first = true
 
 # Called when the node enters the scene tree for the first time.
 func _ready() -> void:
-	sfx.stream = load("res://MUSIK/WINLOSE/Midi Dmin3.ogg")
+	sfx.stream = load("res://MUSIK/WINLOSE/Midi_D_min3.ogg")
 	retryButton.visible = false
 	nextButton.disabled = false
 	nextButton.visible = false
 	Global.PlayerIsHit = false
+	music.stream = load("res://MUSIK/GAME/Midi_12_Emaj.ogg")
+	music.play()
 
 
 # Called every frame. 'delta' is the elapsed time since the previous frame.
 func _process(delta: float) -> void:
 	if get_tree().get_nodes_in_group("enemy").is_empty() and Global.waveCnt <= 0 and Global.PlayerIsHit == false:
 		if first:
+			music.stop()
 			sfx.play()
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED_HIDDEN
 			first = false
@@ -56,6 +60,7 @@ func _process(delta: float) -> void:
 		nextButton.disabled = true
 		nextButton.visible = true
 		if first:
+			music.stop()
 			sfx.play()
 			first = false
 	elif Global.waveCnt <= 0 == false:
@@ -195,6 +200,7 @@ func _on_next_pressed() -> void:
 
 
 func _on_home_pressed() -> void:
+	music.stop()
 	get_tree().change_scene_to_file("res://TSCN/Startscreen/Startscreen.tscn")
 
 
