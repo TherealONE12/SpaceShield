@@ -237,6 +237,11 @@ layout_mode = 2
 [node name="Draw1" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=1596769793]
 layout_mode = 2
 
+[node name="Label" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=557816946]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+autowrap_mode = 2
+
 [node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer" unique_id=401786907]
 layout_mode = 2
 texture_normal = ExtResource("27_32ays")
@@ -262,6 +267,12 @@ layout_mode = 2
 [node name="Draw2" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1931255787]
 layout_mode = 2
 
+[node name="Label4" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1420848143]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+horizontal_alignment = 1
+autowrap_mode = 2
+
 [node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2" unique_id=1745552275]
 layout_mode = 2
 texture_normal = ExtResource("27_32ays")
@@ -286,6 +297,13 @@ layout_mode = 2
 
 [node name="Draw3" type="TextureRect" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=388694066]
 layout_mode = 2
+
+[node name="Label4" type="Label" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=272010700]
+custom_minimum_size = Vector2(50, 0)
+layout_mode = 2
+text = "The King. Better give him many points..."
+horizontal_alignment = 1
+autowrap_mode = 3
 
 [node name="Up" type="TextureButton" parent="GAMBLE/Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3" unique_id=128415243]
 layout_mode = 2

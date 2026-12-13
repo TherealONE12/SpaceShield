@@ -12,24 +12,20 @@ func _ready() -> void:
 	sound.stream = preload("res://SFX/Explosion_SFX_08.ogg")
 	if Global.asset1Type == 1 and Global.asset1Active and randi() % 12 < Global.asset1:
 		scale.x = 2.0
-	else:
-		scale.x = 1.0
+	
 	if Global.asset2Type == 1 and Global.asset2Active and randi() % 12 < Global.asset2:
 		scale.x = 2.0
-	else:
-		scale.x = 1.0
 	
 	if Global.asset1Type == 7 and Global.asset1Active and randi() % 12 < Global.asset1:
 		SPEED = 1000
-
+	
 	if Global.asset2Type == 7 and Global.asset2Active and randi() % 12 < Global.asset2:
 		SPEED = 1000
-
 	
 	if Global.asset1Type == 3 and Global.asset1Active and randi() % 12 < Global.asset1:
 		scale.x = 2.0
 		scale.y = 2.0
-
+	
 	if Global.asset2Type == 3 and Global.asset2Active and randi() % 12 < Global.asset2:
 		scale.x = 2.0
 		scale.y = 2.0

@@ -12,7 +12,8 @@ extends CanvasLayer
 @onready var choose1 = $Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/Choose
 @onready var choose2 = $Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Choose
 @onready var choose3 = $Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer3/Choose
-
+@onready var labelExplain1 = $Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer/Label
+@onready var labelExplain2 = $Control/CenterContainer/VBoxContainer/HBoxContainer/VBoxContainer2/Label4
 
 var first = true
 var done_gambling = false
@@ -33,39 +34,53 @@ func _process(delta: float) -> void:
 			if seed == 1:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_bigger_missel.png")
+					labelExplain1.text = "A Bigger Missel!"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_bigger_missel.png")
+					labelExplain2.text = "A Bigger Missel!"
 			elif seed == 2:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_block.png")
+					labelExplain1.text = "Block 1 enemy Laser"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_block.png")
+					labelExplain2.text = "Block 1 enemy Laser"
 			elif seed == 3:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_brighter_shoots.png")
+					labelExplain1.text = "Make your Lasers more wide"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_brighter_shoots.png")
+					labelExplain2.text = "Make your Lasers more wide"
 			elif seed == 4:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_doble_shoot.png")
+					labelExplain1.text = "Shoot 2 times"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_doble_shoot.png")
+					labelExplain2.text = "Shoot 2 times"
 			elif seed == 5:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_faster_shoot.png")
+					labelExplain1.text = "Shoot faster"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_faster_shoot.png")
+					labelExplain2.text = "Shoot faster"
 			elif seed == 6:
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_gamble.png")
+					labelExplain1.text = "Go Gambling! If it hits, all your other cards get boosted to 11!"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_gamble.png")
+					labelExplain2.text = "Go Gambling! If it hits, all your other cards get boosted to 11!"
 			else:
 				seed = 7
 				if lol == 0:
 					pic1.texture = load("res://PIC/GAMBLE/card_speed.png")
+					labelExplain1.text = "Faster Bullets"
 				elif lol == 1:
 					pic2.texture = load("res://PIC/GAMBLE/card_speed.png")
+					labelExplain2.text = "Faster Bullets"
 			if lol == 0:
 				Global.asset1Type = seed
 			elif lol == 1:

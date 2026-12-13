@@ -32,8 +32,21 @@ func _process(delta: float) -> void:
 			music.stop()
 			sfx.play()
 			Input.mouse_mode = Input.MOUSE_MODE_CONFINED
-			first = false
+			Global.block_active = false
+			
+			if Global.asset1Type == 2 and Global.asset1Active and randi() % 12 < Global.asset1:
+				Global.block_active = true
+			
+			if Global.asset2Type == 2 and Global.asset2Active and randi() % 12 < Global.asset2:
+				Global.block_active = true
+			
+			if Global.asset1Type == 6 and Global.asset1Active and randi() % 36 < Global.asset1:
+				Global.asset2 = 11
 		
+			if Global.asset2Type == 6 and Global.asset2Active and randi() % 36 < Global.asset2:
+				Global.asset1 = 11
+			
+			first = false
 		var view = get_canvas_transform().affine_inverse() * get_viewport_rect()
 		
 		if not view.position.y - 100 > player.position.y:
@@ -50,19 +63,7 @@ func _process(delta: float) -> void:
 		spawn_n_generate_wave(clamp(randi() % roundi((Global.Level / 2) + 1), 1, 6),5,Global.Level,Global.Level + randi() % Global.Level + 2)
 		Global.waveCnt -= 1
 		first = true
-		if Global.asset1Type == 2 and Global.asset1Active and randi() % 12 < Global.asset1:
-			Global.block_active = true
-		else:
-			Global.block_active = false
-		if Global.asset2Type == 2 and Global.asset2Active and randi() % 12 < Global.asset2:
-			Global.block_active = true
-		else:
-			Global.block_active = false
-		if Global.asset1Type == 6 and Global.asset1Active and randi() % 36 < Global.asset1:
-			Global.asset2 = 11
-	
-		if Global.asset2Type == 6 and Global.asset2Active and randi() % 36 < Global.asset2:
-			Global.asset1 = 11
+
 
 	
 	if Global.PlayerIsHit:

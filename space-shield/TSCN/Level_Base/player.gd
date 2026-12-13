@@ -6,7 +6,7 @@ var sound := AudioStreamPlayer.new()
 var timer = Timer.new()
 
 const bullet = preload("res://bullet.gd")
-var shoot_delay = 1
+var shoot_delay = 1.0
 
 
 
@@ -51,6 +51,15 @@ func shoot():
 		timer.wait_time = shoot_delay / 2
 	else:
 		timer.wait_time = shoot_delay
+	
+	if Global.asset2Type == 4 and Global.asset2Active and randi() % 12 < Global.asset2:
+		doble = true
+		
+	if Global.asset2Type == 5 and Global.asset2Active and randi() % 12 < Global.asset2:
+		timer.wait_time = shoot_delay / 2
+	else:
+		timer.wait_time = shoot_delay
+	
 	sound.play()
 	await get_tree().create_timer(0.2).timeout
 	var Bullet = bullet.new()
